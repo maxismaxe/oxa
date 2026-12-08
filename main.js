@@ -13,5 +13,6 @@ app.whenReady().then(() => {
   const w = new BrowserWindow({ width: 1280, height: 760, minWidth: 1000, minHeight: 600, backgroundColor: '#120a1c', autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js') } });
   w.loadFile('index.html');
+  if (app.isPackaged) require('electron-updater').autoUpdater.checkForUpdatesAndNotify().catch(() => {});
 });
 app.on('window-all-closed', () => app.quit());

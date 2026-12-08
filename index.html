@@ -18,7 +18,13 @@ input[type=checkbox]{width:auto;margin-right:6px}
 button{flex:1;padding:8px 12px;color:var(--yazi);font:inherit;font-weight:bold;cursor:pointer;background:linear-gradient(#7a3fb0,#431a6b);border:1px solid var(--altin);border-radius:2px}
 button:hover{background:linear-gradient(#9455cc,#5a2590)}
 #yildiz span{font-size:30px;color:#4b3a5e;cursor:pointer}#yildiz span.a{color:var(--altin)}
-#ara{margin:8px 0 10px}#tw{flex:1;overflow:auto}
+.flt{display:flex;gap:8px;margin:8px 0 10px}.flt>*{margin:0}.flt input{flex:2}
+select{padding:7px;background:#12091d;color:var(--yazi);border:1px solid #7a5c1f;font:inherit}
+.ft{width:88px;height:108px;object-fit:cover;border:2px solid var(--altin);background:#12091d;display:block;margin:6px 0}.ft[hidden]{display:none}
+.av{width:28px;height:34px;object-fit:cover;border:1px solid var(--altin);vertical-align:middle;margin-right:8px}
+.bar{height:12px;background:linear-gradient(90deg,#7a3fb0,#d4aa4f);margin:2px 0 8px}
+dialog{max-height:88vh;overflow:auto}#kart{width:640px}
+@media print{body>*:not(#kart){display:none!important}#kart{position:absolute;inset:0;width:auto;max-height:none;color:#000;background:#fff;border:0}#kart td,#kart h2,#kart .y{color:#000;background:#fff!important}#kart .btn,#kart .etSil{display:none}}#tw{flex:1;overflow:auto}
 table{width:100%;border-collapse:collapse}
 th{position:sticky;top:0;background:#3a1a5c;color:var(--altin);text-align:left;padding:8px;border-bottom:2px solid var(--altin)}
 td{padding:7px 8px;border-bottom:1px solid #3a2652}
@@ -28,66 +34,92 @@ tbody tr:hover td{background:#4a2478}tr.sec td{background:#5e2f96!important}
 #durum{margin-right:12px;font-size:13px}.ok{color:#8fd48f}.kotu{color:#e58a8a}
 dialog{background:var(--pn);color:var(--yazi);border:2px solid var(--altin);padding:22px;width:460px}
 dialog::backdrop{background:#000a}.ip{font-size:12px;opacity:.7}
+@keyframes gir{from{opacity:0;transform:translateX(-30px)}}
+@keyframes yuk{from{opacity:0;transform:translateY(14px)}}
+@keyframes parla{from{text-shadow:0 0 10px #7a3fb0,0 3px 0 #000}to{text-shadow:0 0 28px #b57cf0,0 3px 0 #000}}
+@keyframes kay{to{transform:translateY(48px)}}
+@keyframes ac{from{opacity:0;transform:scale(.94)}}
+.panel{animation:yuk .6s ease backwards}dialog[open]{animation:ac .25s ease}
+button{transition:background .2s,transform .15s,box-shadow .2s}button:active{transform:scale(.97)}
+td{transition:background .2s}#yildiz span{transition:transform .15s,color .15s}#yildiz span:hover{transform:scale(1.3)}
+#ana{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#43206d,#160a26 55%,#07030d);transition:opacity .35s}
+#ana::before{content:"";position:absolute;inset:-48px 0 0;background:radial-gradient(circle,#d4aa4f55 1px,transparent 2px) 0 0/48px 48px;animation:kay 6s linear infinite}
+#ana.gizli{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.mn{position:relative;width:360px;padding:26px 30px 22px;background:linear-gradient(#2c1849,#170c28);border:3px double var(--altin);box-shadow:0 0 40px #000c,inset 0 0 0 5px var(--koyu)}
+.logo{text-align:center;font-size:68px;letter-spacing:14px;margin:0 0 0 14px;color:var(--altin);animation:parla 2.5s ease-in-out infinite alternate}
+.alt{text-align:center;letter-spacing:4px;font-size:12px;text-transform:uppercase;margin:0 0 20px;opacity:.8}
+.mn button{display:block;flex:none;width:100%;margin:8px 0;padding:12px;font-size:17px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(#3a2358,#22123a);border:1px solid #7a5c1f;animation:gir .5s ease backwards;animation-delay:calc(var(--i)*90ms)}
+.mn button:hover{background:linear-gradient(#6a3aa0,#3d1f66);border-color:var(--altin);transform:translateX(6px);box-shadow:0 0 16px #7a3fb0aa}
 </style></head><body>
-<header><h1>⚔ OXA ⚔<small style="font-size:13px;letter-spacing:1px;color:var(--yazi);margin-left:14px">Okul Disiplin Defteri</small></h1><div><span id="durum" class="kotu">○ Bağlanıyor…</span><button id="ayarBtn" style="padding:6px 14px">⚙ Ayarlar</button></div></header>
+<header><h1>✦ OXA ✦<small style="font-size:13px;letter-spacing:1px;color:var(--yazi);margin-left:14px">Okul Disiplin Defteri</small></h1><div><span id="durum" class="kotu">○ Bağlanıyor…</span><button id="anaBtn" style="padding:6px 12px">☰ Ana Menü</button> <button id="ogBtn" style="padding:6px 12px">📋 Öğrenciler</button> <button id="istBtn" style="padding:6px 12px">📊 İstatistik</button> <button id="ayarBtn" style="padding:6px 12px">⚙ Ayarlar</button></div></header>
 <main>
 <section class="panel" id="sol"><h2>Yeni Kayıt</h2>
 <label>Öğrenci No<input id="no"></label>
-<label>Ad Soyad<input id="ad"></label>
-<div class="iki"><label>Sınıf<input id="sinif" placeholder="9-A"></label><label>Tarih<input id="tarih"></label></div>
-<label>İşlenen Suç<input id="suc" list="sl"></label>
-<label>Disiplin İşlemi<input id="islem" list="il"></label>
+<label>Ad Soyad<input id="ad" list="ol"></label><img id="ft" class="ft" hidden>
+<div class="iki"><label>Sınıf<input id="sinif" placeholder="9-A"></label><label>Olay Tarihi<input id="tarih"></label></div>
+<label>İşlenen Suç (isteğe bağlı)<input id="suc" list="sl"></label>
+<label>Disiplin İşlemi (isteğe bağlı)<input id="islem" list="il"></label>
 <label>Öğretmen<input id="ogretmen"></label>
 <div class="l">Öğretmen Notu</div><div id="yildiz"></div>
 <label>Açıklama<textarea id="aciklama" rows="4"></textarea></label>
-<div class="btn"><button id="kaydet">Kaydet</button><button id="sil">Sil</button><button id="temiz">Temizle</button></div>
+<div class="btn"><button id="kaydet">Kaydet</button><button id="sil">Sil</button><button id="temiz">Temizle</button></div><div class="btn"><button id="kartBtn">📇 Öğrenci Kartı</button></div>
 </section>
 <section class="panel" id="sag"><h2>Kayıt Defteri</h2>
-<input id="ara" placeholder="🔍 İsim, no, sınıf, suç veya öğretmen ara…">
-<div id="tw"><table><thead><tr><th>No</th><th>Ad Soyad</th><th>Sınıf</th><th>Tarih</th><th>Suç</th><th>Disiplin İşlemi</th><th>Not</th><th>Öğretmen</th></tr></thead><tbody id="gov"></tbody></table></div>
+<div class="flt"><input id="ara" placeholder="🔍 İsim, no veya öğretmen ara…"><select id="fs"></select><select id="fk"></select></div>
+<div id="tw"><table><thead><tr><th>No</th><th>Ad Soyad</th><th>Sınıf</th><th>Tarih</th><th>Suç</th><th>Disiplin İşlemi</th><th>Not</th><th>Öğretmen</th><th>Eklenme</th></tr></thead><tbody id="gov"></tbody></table></div>
 </section></main>
+<div id="ana"><div class="mn"><h1 class="logo">OXA</h1><p class="alt">Okul Disiplin Defteri</p>
+<button data-m="defter" style="--i:1">Kayıt Defteri</button><button data-m="yeni" style="--i:2">Yeni Kayıt Ekle</button>
+<button data-m="ogr" style="--i:3">Öğrenci Listesi</button><button data-m="ist" style="--i:4">İstatistikler</button>
+<button data-m="ayar" style="--i:5">Ayarlar</button><button data-m="cik" style="--i:6">Çıkış</button></div></div>
 <dialog id="ay"><h2>Bağlantı Ayarları</h2>
 <label><input type="checkbox" id="sunucu">Bu bilgisayar sunucu olsun (okulda sadece bir bilgisayarda işaretle)</label>
 <label>Sunucu adresi (sunucu olmayan bilgisayarlar için)<input id="adres" placeholder="http://192.168.1.20:3000"></label>
 <label>Ortak şifre (tüm bilgisayarlarda aynı olmalı)<input id="sifre" type="password"></label>
 <p class="ip">Sunucu bilgisayarda cmd açıp ipconfig yaz, IPv4 adresini diğerlerinde http://ADRES:3000 şeklinde gir.</p>
 <div class="btn"><button id="ayK">Kaydet</button><button id="ayI">Kapat</button></div></dialog>
-<datalist id="sl"></datalist><datalist id="il"></datalist>
+<dialog id="kart"></dialog><dialog id="ist"></dialog>
+<dialog id="ogd"><h2>Öğrenci Listesi ve Rapor</h2>
+<p class="ip">1) Excel'de sütunlar sırayla: No, Ad Soyad, Sınıf olsun ve "CSV" olarak kaydet.<br>2) Fotoğrafların dosya adı öğrenci numarası olsun (örn. 1234.jpg), hepsini birlikte seç.</p>
+<div class="btn"><button id="ogCsv">📄 Liste Yükle (CSV)</button><button id="ogFoto">🖼 Fotoğrafları Yükle</button></div>
+<input type="file" id="fc" accept=".csv,.txt" hidden><input type="file" id="ff" accept="image/*" multiple hidden>
+<p id="ogs"></p><div class="btn"><button id="csvOut">⬇ Kayıtları Excel'e Aktar</button><button class="kapat">Kapat</button></div></dialog>
+<datalist id="ol"></datalist><datalist id="sl"></datalist><datalist id="il"></datalist>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F=['no','ad','sinif','tarih','suc','islem','ogretmen','aciklama'];
 const SUC=['Devamsızlık','Geç kalma','Kavga','Kopya','Saygısızlık','Cep telefonu kullanımı','Okul eşyasına zarar','Küfür / argo','Ders düzenini bozma','Diğer'];
 const ISL=['Sözlü uyarı','Yazılı uyarı','Veli görüşmesi','Kınama','Okuldan kısa süreli uzaklaştırma','Okul değiştirme','Diğer'];
-let A={sunucu:false,adres:'',sifre:''},K=[],sec=null,yil=3,son='';
+let A={sunucu:false,adres:'',sifre:''},K=[],OG=[],ET=[],sec=null,yil=3,son='';
 $('#sl').innerHTML=SUC.map(s=>`<option value="${s}">`).join('');
 $('#il').innerHTML=ISL.map(s=>`<option value="${s}">`).join('');
 const base=()=>A.sunucu?'http://localhost:3000':A.adres.replace(/\/$/,'');
-async function api(yol='',yontem='GET',govde){
-  const r=await fetch(base()+'/api/kayit'+yol,{method:yontem,headers:{'x-sifre':A.sifre,'Content-Type':'application/json'},body:govde&&JSON.stringify(govde)});
+async function api(yol='',yontem='GET',govde,kol='kayit'){
+  let r;try{r=await fetch(base()+'/api/'+kol+yol,{method:yontem,headers:{'x-sifre':A.sifre,'Content-Type':'application/json'},body:govde&&JSON.stringify(govde)})}catch{throw new Error("Sunucuya ulaşılamıyor. Ayarlar'dan adres ve şifreyi kontrol et.")}
   if(r.status===401)throw new Error('Şifre yanlış');
   if(!r.ok)throw new Error('Sunucu hatası');
   return r.json();
 }
 function durum(ok,m){const d=$('#durum');d.textContent=(ok?'● Bağlı — ':'○ ')+m;d.className=ok?'ok':'kotu'}
 async function yenile(){
-  try{const d=await api(),s=JSON.stringify(d);K=d;durum(true,`${K.length} kayıt · ${new Date().toLocaleTimeString('tr')}`);if(s!==son){son=s;tablo()}}
+  try{const [d,o,et]=await Promise.all([api(),api('','GET',null,'ogrenci'),api('','GET',null,'etkinlik')]),s=JSON.stringify([d,o,et]);K=d;OG=o;ET=et;secenek();durum(true,`${K.length} kayıt · ${new Date().toLocaleTimeString('tr')}`);if(s!==son){son=s;tablo()}}
   catch(e){durum(false,e.message==='Failed to fetch'?'Sunucuya ulaşılamıyor':e.message)}
 }
 function tablo(){
-  const q=$('#ara').value.toLocaleLowerCase('tr');
-  const l=K.filter(k=>!q||[k.no,k.ad,k.sinif,k.suc,k.ogretmen].join(' ').toLocaleLowerCase('tr').includes(q)).reverse();
-  $('#gov').innerHTML=l.map(k=>`<tr data-id="${k.id}" class="${k.id===sec?'sec':''}" title="${esc(k.aciklama)}"><td>${esc(k.no)}</td><td>${esc(k.ad)}</td><td>${esc(k.sinif)}</td><td>${esc(k.tarih)}</td><td>${esc(k.suc)}</td><td>${esc(k.islem)}</td><td class="y">${'★'.repeat(k.yildiz)}${'☆'.repeat(5-k.yildiz)}</td><td>${esc(k.ogretmen)}</td></tr>`).join('');
+  const q=$('#ara').value.toLocaleLowerCase('tr'),fs=$('#fs').value,fk=$('#fk').value;
+  const l=K.filter(k=>(!fs||k.sinif===fs)&&(!fk||k.suc===fk)&&(!q||[k.no,k.ad,k.sinif,k.suc,k.ogretmen].join(' ').toLocaleLowerCase('tr').includes(q))).reverse();
+  $('#gov').innerHTML=l.map(k=>`<tr data-id="${k.id}" class="${k.id===sec?'sec':''}" title="${esc(k.aciklama)}"><td>${esc(k.no)}</td><td>${av(k)}${esc(k.ad)}</td><td>${esc(k.sinif)}</td><td>${esc(k.tarih)}</td><td>${esc(k.suc)}</td><td>${esc(k.islem)}</td><td class="y">${'★'.repeat(k.yildiz)}${'☆'.repeat(5-k.yildiz)}</td><td>${esc(k.ogretmen)}</td><td>${ek(k)}</td></tr>`).join('');
 }
 const ys=n=>{yil=n;[...$('#yildiz').children].forEach((e,i)=>e.classList.toggle('a',i<n))};
 $('#yildiz').innerHTML='<span>★</span>'.repeat(5);
 [...$('#yildiz').children].forEach((e,i)=>e.onclick=()=>ys(i+1));
-function temiz(){sec=null;F.forEach(f=>$('#'+f).value='');$('#tarih').value=new Date().toLocaleDateString('tr');ys(3);$('#kaydet').textContent='Kaydet';tablo()}
+function temiz(){sec=null;F.forEach(f=>$('#'+f).value='');$('#tarih').value=new Date().toLocaleDateString('tr');ys(3);$('#kaydet').textContent='Kaydet';fotoGoster();tablo()}
 $('#temiz').onclick=temiz;$('#ara').oninput=tablo;
-$('#gov').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;sec=+tr.dataset.id;const k=K.find(x=>x.id===sec);F.forEach(f=>$('#'+f).value=k[f]||'');ys(k.yildiz);$('#kaydet').textContent='Güncelle';tablo()};
+$('#gov').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;sec=+tr.dataset.id;const k=K.find(x=>x.id===sec);F.forEach(f=>$('#'+f).value=k[f]||'');ys(k.yildiz);$('#kaydet').textContent='Güncelle';fotoGoster();tablo()};
 $('#kaydet').onclick=async()=>{
   const o={yildiz:yil};F.forEach(f=>o[f]=$('#'+f).value.trim());
-  if(!o.ad||!o.suc)return alert('Ad soyad ve suç alanları zorunludur.');
+  if(!o.ad)return alert('Ad soyad zorunludur. Suç ve disiplin işlemi isteğe bağlıdır.');
   try{sec?await api('/'+sec,'PUT',o):await api('','POST',o);temiz();son='';yenile()}catch(e){alert(e.message)}
 };
 $('#sil').onclick=async()=>{
@@ -97,5 +129,85 @@ $('#sil').onclick=async()=>{
 $('#ayarBtn').onclick=()=>{$('#sunucu').checked=A.sunucu;$('#adres').value=A.adres;$('#sifre').value=A.sifre;$('#ay').showModal()};
 $('#ayK').onclick=async()=>{A={sunucu:$('#sunucu').checked,adres:$('#adres').value.trim(),sifre:$('#sifre').value};await ayar.yaz(A);$('#ay').close();son='';yenile()};
 $('#ayI').onclick=()=>$('#ay').close();
+const fu=o=>`${base()}/api/foto/${encodeURIComponent(o.no)}?s=${encodeURIComponent(A.sifre)}&v=${o.foto}`;
+const bul=k=>OG.find(o=>o.no&&o.no===k.no)||OG.find(o=>o.ad===k.ad);
+const av=k=>{const o=bul(k);return o&&o.foto?`<img class="av" src="${fu(o)}">`:''};
+function fotoGoster(){const o=OG.find(x=>x.ad===$('#ad').value.trim()),i=$('#ft');if(o&&o.foto){i.src=fu(o);i.hidden=false}else i.hidden=true}
+function secenek(){
+  const c=[...new Set([...OG.map(o=>o.sinif),...K.map(k=>k.sinif)].filter(Boolean))].sort(),v=$('#fs').value;
+  $('#fs').innerHTML='<option value="">Tüm sınıflar</option>'+c.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+  $('#ol').innerHTML=OG.map(o=>`<option value="${esc(o.ad)}" label="${esc(o.no)} · ${esc(o.sinif)}">`).join('');
+}
+$('#fk').innerHTML='<option value="">Tüm suçlar</option>'+SUC.map(x=>`<option>${x}</option>`).join('');
+$('#fs').onchange=$('#fk').onchange=tablo;
+$('#ad').oninput=()=>{const o=OG.find(x=>x.ad===$('#ad').value.trim());if(o){$('#no').value=o.no;$('#sinif').value=o.sinif}fotoGoster()};
+document.addEventListener('click',e=>{if(e.target.matches('.kapat'))e.target.closest('dialog').close();if(e.target.matches('.yaz'))window.print()});
+$('#kartBtn').onclick=()=>kart($('#ad').value.trim());
+$('#gov').ondblclick=e=>{const tr=e.target.closest('tr');if(tr)kart(K.find(x=>x.id===+tr.dataset.id).ad)};
+$('#istBtn').onclick=()=>{
+  const say=f=>{const m={};K.forEach(k=>{const a=k[f]||'-';m[a]=(m[a]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)};
+  const blok=(b,l)=>`<h2>${b}</h2>`+l.map(([a,n])=>`<div>${esc(a)} — ${n}</div><div class="bar" style="width:${n/l[0][1]*100}%"></div>`).join('');
+  $('#ist').innerHTML=`<p>Toplam ${K.length} kayıt</p>`+blok('En çok işlenen suçlar',say('suc'))+blok('Sınıflara göre kayıt',say('sinif'))+'<div class="btn"><button class="kapat">Kapat</button></div>';
+  $('#ist').showModal();
+};
+$('#ogBtn').onclick=()=>{$('#ogs').textContent=`${OG.length} öğrenci, ${OG.filter(o=>o.foto).length} fotoğraf kayıtlı.`;$('#ogd').showModal()};
+$('#ogCsv').onclick=()=>$('#fc').click();$('#ogFoto').onclick=()=>$('#ff').click();
+$('#fc').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1254').decode(b)}
+  const s=t.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim()),ay=[';','\t',','].find(c=>s[0]&&s[0].includes(c))||';';
+  const r=s.map(l=>l.split(ay).map(x=>x.trim().replace(/^"|"$/g,'')));
+  if(r[0]&&!/\d/.test(r[0][0]))r.shift();
+  const liste=r.filter(x=>x[0]&&x[1]).map(x=>({no:x[0],ad:x[1],sinif:x[2]||''}));
+  try{await api('','POST',{liste},'ogrenci');$('#ogs').textContent=`${liste.length} öğrenci yüklendi.`;yenile()}catch(er){alert(er.message)}
+  e.target.value='';
+};
+$('#ff').onchange=async e=>{
+  let ok=0,yok=0;const fl=[...e.target.files];
+  for(const [i,f] of fl.entries()){
+    const no=f.name.replace(/\.[^.]+$/,'');$('#ogs').textContent=`Yükleniyor ${i+1}/${fl.length}…`;
+    if(!OG.some(o=>o.no===no)){yok++;continue}
+    try{
+      const bm=await createImageBitmap(f),k=Math.min(1,320/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+      c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+      await api('/'+encodeURIComponent(no),'PUT',{data:c.toDataURL('image/jpeg',.8)},'foto');ok++;
+    }catch{yok++}
+  }
+  $('#ogs').textContent=`${ok} fotoğraf yüklendi, ${yok} dosya eşleşmedi.`;e.target.value='';yenile();
+};
+$('#csvOut').onclick=()=>{
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const t='\uFEFF'+['No','Ad Soyad','Sınıf','Tarih','Suç','Disiplin İşlemi','Not (5)','Öğretmen','Açıklama','Eklenme'].join(';')+'\n'+K.map(k=>[k.no,k.ad,k.sinif,k.tarih,k.suc,k.islem,k.yildiz,k.ogretmen,k.aciklama,ek(k)].map(q).join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='oxa-kayitlar.csv';a.click();
+};
+const ek=k=>k.eklenme?new Date(k.eklenme).toLocaleString('tr',{dateStyle:'short',timeStyle:'short'}):'-';
+$('#ana').onclick=e=>{
+  const m=e.target.dataset.m;if(!m)return;
+  if(m==='ayar')return $('#ayarBtn').click();
+  if(m==='cik')return window.close();
+  $('#ana').classList.add('gizli');
+  if(m==='yeni'){temiz();$('#ad').focus()}
+  if(m==='ogr')$('#ogBtn').click();
+  if(m==='ist')$('#istBtn').click();
+};
+$('#anaBtn').onclick=()=>$('#ana').classList.remove('gizli');
+function kart(ad){
+  if(!ad)return alert('Önce bir öğrenci adı yaz veya seç.');
+  const o=OG.find(x=>x.ad===ad),l=K.filter(k=>k.ad===ad||(o&&k.no===o.no)),e=ET.filter(x=>x.ad===ad||(o&&x.no&&x.no===o.no)).sort((a,b)=>b.id-a.id);
+  const ort=l.length?(l.reduce((t,k)=>t+k.yildiz,0)/l.length).toFixed(1):'-',d=$('#kart');d.dataset.ad=ad;
+  d.innerHTML=`<h2>${esc(ad)}</h2><div style="display:flex;gap:16px">${o&&o.foto?`<img class="ft" src="${fu(o)}">`:''}<div>No: ${esc((o&&o.no)||(l[0]&&l[0].no)||'-')}<br>Sınıf: ${esc((o&&o.sinif)||(l[0]&&l[0].sinif)||'-')}<br>Disiplin kaydı: <b>${l.length}</b> · Etkinlik: <b>${e.length}</b><br>Ortalama not: <b class="y">${ort} ★</b></div></div>
+<h2>Disiplin Kayıtları</h2>${l.length?`<table><tr><th>Olay Tarihi</th><th>Suç</th><th>İşlem</th><th>Not</th><th>Eklenme</th></tr>${l.map(k=>`<tr><td>${esc(k.tarih)}</td><td>${esc(k.suc||'-')}</td><td>${esc(k.islem||'-')}</td><td class="y">${'★'.repeat(k.yildiz)}</td><td>${ek(k)}</td></tr>`).join('')}</table>`:'<p>Disiplin kaydı yok.</p>'}
+<h2>Katıldığı Etkinlikler</h2>${e.length?`<table>${e.map(x=>`<tr><td>${esc(x.tarih)}</td><td>${esc(x.etkinlik)}</td><td><button class="etSil" data-id="${x.id}" style="flex:none;padding:2px 8px">✕</button></td></tr>`).join('')}</table>`:'<p>Etkinlik kaydı yok.</p>'}
+<div class="btn"><input id="etAd" placeholder="Etkinlik adı"><input id="etTar" style="width:130px" value="${new Date().toLocaleDateString('tr')}"><button class="etEkle" style="flex:none">Ekle</button></div>
+<div class="btn"><button class="yaz">🖨 Yazdır</button><button class="kapat">Kapat</button></div>`;
+  if(!d.open)d.showModal();
+}
+document.addEventListener('click',async e=>{
+  const t=e.target,ad=$('#kart').dataset.ad;
+  try{
+    if(t.matches('.etEkle')){const n=$('#etAd').value.trim();if(!n)return;const o=OG.find(x=>x.ad===ad);await api('','POST',{no:o?o.no:'',ad,etkinlik:n,tarih:$('#etTar').value.trim()},'etkinlik');await yenile();kart(ad)}
+    if(t.matches('.etSil')&&confirm('Etkinlik silinsin mi?')){await api('/'+t.dataset.id,'DELETE',null,'etkinlik');await yenile();kart(ad)}
+  }catch(er){alert(er.message)}
+});
 (async()=>{A=await ayar.oku();temiz();if(!A.sifre)$('#ayarBtn').click();else yenile();setInterval(yenile,4000)})();
 </script></body></html>
