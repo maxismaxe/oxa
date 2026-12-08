@@ -4,7 +4,7 @@
   "description": "OXA - Okul Disiplin Defteri",
   "main": "main.js",
   "author": "Okul",
-  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis" },
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis --publish never" },
   "devDependencies": { "electron": "^38.0.0", "electron-builder": "^26.0.12" },
   "build": {
     "appId": "tr.okul.oxa",
