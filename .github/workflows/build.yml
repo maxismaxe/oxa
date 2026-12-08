@@ -10,9 +10,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install
+      - run: npm version 1.0.${{ github.run_number }} --no-git-tag-version --allow-same-version
       - run: npm run dist
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: OXA Setup
-          files: dist/OXA-Setup.exe
+          files: |
+            dist/OXA-Setup.exe
+            dist/OXA-Setup.exe.blockmap
+            dist/latest.yml

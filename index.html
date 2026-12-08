@@ -18,7 +18,13 @@ input[type=checkbox]{width:auto;margin-right:6px}
 button{flex:1;padding:8px 12px;color:var(--yazi);font:inherit;font-weight:bold;cursor:pointer;background:linear-gradient(#7a3fb0,#431a6b);border:1px solid var(--altin);border-radius:2px}
 button:hover{background:linear-gradient(#9455cc,#5a2590)}
 #yildiz span{font-size:30px;color:#4b3a5e;cursor:pointer}#yildiz span.a{color:var(--altin)}
-#ara{margin:8px 0 10px}#tw{flex:1;overflow:auto}
+.flt{display:flex;gap:8px;margin:8px 0 10px}.flt>*{margin:0}.flt input{flex:2}
+select{padding:7px;background:#12091d;color:var(--yazi);border:1px solid #7a5c1f;font:inherit}
+.ft{width:88px;height:108px;object-fit:cover;border:2px solid var(--altin);background:#12091d;display:block;margin:6px 0}.ft[hidden]{display:none}
+.av{width:28px;height:34px;object-fit:cover;border:1px solid var(--altin);vertical-align:middle;margin-right:8px}
+.bar{height:12px;background:linear-gradient(90deg,#7a3fb0,#d4aa4f);margin:2px 0 8px}
+dialog{max-height:88vh;overflow:auto}#kart{width:640px}
+@media print{body>*:not(#kart){display:none!important}#kart{position:absolute;inset:0;width:auto;max-height:none;color:#000;background:#fff;border:0}#kart td,#kart h2,#kart .y{color:#000;background:#fff!important}#kart .btn,#kart .etSil{display:none}}#tw{flex:1;overflow:auto}
 table{width:100%;border-collapse:collapse}
 th{position:sticky;top:0;background:#3a1a5c;color:var(--altin);text-align:left;padding:8px;border-bottom:2px solid var(--altin)}
 td{padding:7px 8px;border-bottom:1px solid #3a2652}
@@ -28,74 +34,252 @@ tbody tr:hover td{background:#4a2478}tr.sec td{background:#5e2f96!important}
 #durum{margin-right:12px;font-size:13px}.ok{color:#8fd48f}.kotu{color:#e58a8a}
 dialog{background:var(--pn);color:var(--yazi);border:2px solid var(--altin);padding:22px;width:460px}
 dialog::backdrop{background:#000a}.ip{font-size:12px;opacity:.7}
+@keyframes gir{from{opacity:0;transform:translateX(-30px)}}
+@keyframes yuk{from{opacity:0;transform:translateY(14px)}}
+@keyframes parla{from{text-shadow:0 0 10px #7a3fb0,0 3px 0 #000}to{text-shadow:0 0 28px #b57cf0,0 3px 0 #000}}
+@keyframes kay{to{transform:translateY(48px)}}
+@keyframes ac{from{opacity:0;transform:scale(.94)}}
+.panel{animation:yuk .6s ease backwards}dialog[open]{animation:ac .25s ease}
+button{transition:background .2s,transform .15s,box-shadow .2s}button:active{transform:scale(.97)}
+td{transition:background .2s}#yildiz span{transition:transform .15s,color .15s}#yildiz span:hover{transform:scale(1.3)}
+#ana{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#43206d,#160a26 55%,#07030d);transition:opacity .35s}
+#ana::before{content:"";position:absolute;inset:-48px 0 0;background:radial-gradient(circle,#d4aa4f55 1px,transparent 2px) 0 0/48px 48px;animation:kay 6s linear infinite}
+#ana.gizli{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.mn{position:relative;width:360px;padding:26px 30px 22px;background:linear-gradient(#2c1849,#170c28);border:3px double var(--altin);box-shadow:0 0 40px #000c,inset 0 0 0 5px var(--koyu)}
+.logo{text-align:center;font-size:68px;letter-spacing:14px;margin:0 0 0 14px;color:var(--altin);animation:parla 2.5s ease-in-out infinite alternate}
+.alt{text-align:center;letter-spacing:4px;font-size:12px;text-transform:uppercase;margin:0 0 20px;opacity:.8}
+.mn button{display:block;flex:none;width:100%;margin:8px 0;padding:12px;font-size:17px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(#3a2358,#22123a);border:1px solid #7a5c1f;animation:gir .5s ease backwards;animation-delay:calc(var(--i)*90ms)}
+.mn button:hover{background:linear-gradient(#6a3aa0,#3d1f66);border-color:var(--altin);transform:translateX(6px);box-shadow:0 0 16px #7a3fb0aa}
+header,header>div{flex-wrap:wrap;gap:6px}header>div{display:flex;align-items:center;justify-content:flex-end}
+main.v-defter #sol{display:none}main.v-yeni #sag{display:none}main.v-yeni{justify-content:center}main.v-yeni #sol{width:520px}
+footer{text-align:center;padding:6px;font-size:12px;letter-spacing:3px;color:#a56be0;border-top:1px solid #3a2652}footer b{letter-spacing:5px;text-shadow:0 0 8px #7a3fb0}
+#ana .mn{margin-bottom:60px}
+.yap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#a56be0}
+.yap b{display:block;font-size:20px;letter-spacing:8px;margin-top:4px;color:#b57cf0;animation:parla 2.5s ease-in-out infinite alternate}
+#sn{display:none;flex:1;flex-direction:column;min-width:0}main.v-sinif #sn{display:flex}main.v-sinif #sol,main.v-sinif #sag{display:none}
+#kol{display:flex;gap:12px;flex:1;min-height:0}
+.kl{width:230px;overflow:auto;background:#12091d;border:1px solid #7a5c1f;padding:8px}#k3{flex:1;width:auto}.kl[hidden]{display:none}.kl.an{animation:gir .35s ease backwards}
+.kl h3{margin:4px 6px 10px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--altin)}
+.it{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:4px 0;cursor:pointer;border:1px solid #3a2652;background:#1c0f2e;transition:background .2s,transform .15s}
+.it:hover{background:#4a2478;transform:translateX(5px)}.it.sec{background:#5e2f96;border-color:var(--altin)}
+.it>small{margin-left:auto;color:var(--altin)}.it .av{width:34px;height:42px;margin:0}
+.mn button{padding:10px;margin:6px 0}
 </style></head><body>
-<header><h1>⚔ OXA ⚔<small style="font-size:13px;letter-spacing:1px;color:var(--yazi);margin-left:14px">Okul Disiplin Defteri</small></h1><div><span id="durum" class="kotu">○ Bağlanıyor…</span><button id="ayarBtn" style="padding:6px 14px">⚙ Ayarlar</button></div></header>
-<main>
+<header><h1>✦ OXA ✦<small style="font-size:13px;letter-spacing:1px;color:var(--yazi);margin-left:14px">Öğrenci Yönetim Sistemi</small></h1><div><span id="durum" class="kotu">○ Bağlanıyor…</span><button id="anaBtn" style="padding:6px 12px">☰ Menü</button> <button id="vDefter" style="padding:6px 12px">📖 Defter</button> <button id="vSinif" style="padding:6px 12px">🏫 Sınıflar</button> <button id="vYeni" style="padding:6px 12px">✚ Yeni Kayıt</button> <button id="ogBtn" style="padding:6px 12px">📋 Öğrenciler</button> <button id="istBtn" style="padding:6px 12px">📊 İstatistik</button> <button id="ayarBtn" style="padding:6px 12px">⚙ Ayarlar</button> <button id="sesBtn" style="padding:6px 12px">🔊</button></div></header>
+<main class="v-defter">
 <section class="panel" id="sol"><h2>Yeni Kayıt</h2>
 <label>Öğrenci No<input id="no"></label>
-<label>Ad Soyad<input id="ad"></label>
-<div class="iki"><label>Sınıf<input id="sinif" placeholder="9-A"></label><label>Tarih<input id="tarih"></label></div>
-<label>İşlenen Suç<input id="suc" list="sl"></label>
-<label>Disiplin İşlemi<input id="islem" list="il"></label>
+<label>Ad Soyad<input id="ad" list="ol"></label><img id="ft" class="ft" hidden>
+<div class="iki"><label>Sınıf<input id="sinif" placeholder="9-A"></label><label>Olay Tarihi<input id="tarih"></label></div>
+<label>İşlenen Suç (isteğe bağlı)<input id="suc" list="sl"></label>
+<label>Disiplin İşlemi (isteğe bağlı)<input id="islem" list="il"></label>
 <label>Öğretmen<input id="ogretmen"></label>
 <div class="l">Öğretmen Notu</div><div id="yildiz"></div>
 <label>Açıklama<textarea id="aciklama" rows="4"></textarea></label>
-<div class="btn"><button id="kaydet">Kaydet</button><button id="sil">Sil</button><button id="temiz">Temizle</button></div>
+<div class="btn"><button id="kaydet">Kaydet</button><button id="sil">Sil</button><button id="temiz">Temizle</button></div><div class="btn"><button id="kartBtn">📇 Öğrenci Kartı</button></div>
 </section>
 <section class="panel" id="sag"><h2>Kayıt Defteri</h2>
-<input id="ara" placeholder="🔍 İsim, no, sınıf, suç veya öğretmen ara…">
-<div id="tw"><table><thead><tr><th>No</th><th>Ad Soyad</th><th>Sınıf</th><th>Tarih</th><th>Suç</th><th>Disiplin İşlemi</th><th>Not</th><th>Öğretmen</th></tr></thead><tbody id="gov"></tbody></table></div>
-</section></main>
+<div class="flt"><input id="ara" placeholder="🔍 İsim, no veya öğretmen ara…"><select id="fs"></select><select id="fk"></select><button id="duzBtn" style="flex:none">✎ Düzenle</button></div>
+<div id="tw"><table><thead><tr><th>No</th><th>Ad Soyad</th><th>Sınıf</th><th>Tarih</th><th>Suç</th><th>Disiplin İşlemi</th><th>Not</th><th>Öğretmen</th><th>Eklenme</th></tr></thead><tbody id="gov"></tbody></table></div>
+</section>
+<section class="panel" id="sn"><h2>Sınıf Listesi</h2><div id="kol"><div class="kl" id="k1"></div><div class="kl" id="k2" hidden></div><div class="kl" id="k3" hidden></div></div></section></main>
+<footer>Yapımcı: <b>EBS GAMES</b></footer>
+<div id="ana"><div class="mn"><h1 class="logo">OXA</h1><p class="alt">Öğrenci Yönetim Sistemi</p>
+<button data-m="defter" style="--i:1">Kayıt Defteri</button><button data-m="yeni" style="--i:2">Yeni Kayıt Ekle</button><button data-m="sinif" style="--i:2.5">Sınıf Listesi</button>
+<button data-m="ogr" style="--i:3">Öğrenci Listesi</button><button data-m="ist" style="--i:4">İstatistikler</button>
+<button data-m="ayar" style="--i:5">Ayarlar</button><button data-m="cik" style="--i:6">Çıkış</button></div><div class="yap">Yapımcı<b>EBS GAMES</b></div></div>
 <dialog id="ay"><h2>Bağlantı Ayarları</h2>
 <label><input type="checkbox" id="sunucu">Bu bilgisayar sunucu olsun (okulda sadece bir bilgisayarda işaretle)</label>
 <label>Sunucu adresi (sunucu olmayan bilgisayarlar için)<input id="adres" placeholder="http://192.168.1.20:3000"></label>
 <label>Ortak şifre (tüm bilgisayarlarda aynı olmalı)<input id="sifre" type="password"></label>
 <p class="ip">Sunucu bilgisayarda cmd açıp ipconfig yaz, IPv4 adresini diğerlerinde http://ADRES:3000 şeklinde gir.</p>
 <div class="btn"><button id="ayK">Kaydet</button><button id="ayI">Kapat</button></div></dialog>
-<datalist id="sl"></datalist><datalist id="il"></datalist>
+<dialog id="kart"></dialog><dialog id="ist"></dialog>
+<dialog id="ogd"><h2>Öğrenci Listesi ve Rapor</h2>
+<p class="ip"><b>Fotoğraftan otomatik ekleme:</b> Fotoğrafların dosya adı öğrencinin adı soyadı olsun (örn. Ali Yılmaz.jpg), hepsini birlikte seç. Her fotoğraf için öğrenci otomatik oluşur. Numara da vermek istersen 1234 Ali Yılmaz.jpg yaz. Listede zaten olan öğrencilerin sadece fotoğrafı eklenir.<br><b>Listeden ekleme (isteğe bağlı):</b> Excel'de sütunlar No, Ad Soyad, Sınıf olsun, "CSV" olarak kaydet.</p>
+<label>Yeni eklenen öğrencilerin sınıfı (isteğe bağlı)<input id="ogSinif" placeholder="9-A"></label>
+<div class="btn"><button id="ogCsv">📄 Liste Yükle (CSV)</button><button id="ogFoto">🖼 Fotoğraflardan Ekle</button></div>
+<input type="file" id="fc" accept=".csv,.txt" hidden><input type="file" id="ff" accept="image/*" multiple hidden>
+<p id="ogs"></p><div class="btn"><button id="csvOut">⬇ Kayıtları Excel'e Aktar</button><button class="kapat">Kapat</button></div></dialog>
+<datalist id="ol"></datalist><datalist id="sl"></datalist><datalist id="il"></datalist>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F=['no','ad','sinif','tarih','suc','islem','ogretmen','aciklama'];
 const SUC=['Devamsızlık','Geç kalma','Kavga','Kopya','Saygısızlık','Cep telefonu kullanımı','Okul eşyasına zarar','Küfür / argo','Ders düzenini bozma','Diğer'];
 const ISL=['Sözlü uyarı','Yazılı uyarı','Veli görüşmesi','Kınama','Okuldan kısa süreli uzaklaştırma','Okul değiştirme','Diğer'];
-let A={sunucu:false,adres:'',sifre:''},K=[],sec=null,yil=3,son='';
+let A={sunucu:false,adres:'',sifre:''},K=[],OG=[],ET=[],sec=null,yil=3,son='';
 $('#sl').innerHTML=SUC.map(s=>`<option value="${s}">`).join('');
 $('#il').innerHTML=ISL.map(s=>`<option value="${s}">`).join('');
 const base=()=>A.sunucu?'http://localhost:3000':A.adres.replace(/\/$/,'');
-async function api(yol='',yontem='GET',govde){
-  const r=await fetch(base()+'/api/kayit'+yol,{method:yontem,headers:{'x-sifre':A.sifre,'Content-Type':'application/json'},body:govde&&JSON.stringify(govde)});
+async function api(yol='',yontem='GET',govde,kol='kayit'){
+  let r;try{r=await fetch(base()+'/api/'+kol+yol,{method:yontem,headers:{'x-sifre':A.sifre,'Content-Type':'application/json'},body:govde&&JSON.stringify(govde)})}catch{throw new Error("Sunucuya ulaşılamıyor. Ayarlar'dan adres ve şifreyi kontrol et.")}
   if(r.status===401)throw new Error('Şifre yanlış');
   if(!r.ok)throw new Error('Sunucu hatası');
   return r.json();
 }
 function durum(ok,m){const d=$('#durum');d.textContent=(ok?'● Bağlı — ':'○ ')+m;d.className=ok?'ok':'kotu'}
 async function yenile(){
-  try{const d=await api(),s=JSON.stringify(d);K=d;durum(true,`${K.length} kayıt · ${new Date().toLocaleTimeString('tr')}`);if(s!==son){son=s;tablo()}}
+  try{const [d,o,et]=await Promise.all([api(),api('','GET',null,'ogrenci'),api('','GET',null,'etkinlik')]),s=JSON.stringify([d,o,et]);K=d;OG=o;ET=et;secenek();durum(true,`${K.length} kayıt · ${new Date().toLocaleTimeString('tr')}`);if(s!==son){son=s;tablo();sinifCiz()}}
   catch(e){durum(false,e.message==='Failed to fetch'?'Sunucuya ulaşılamıyor':e.message)}
 }
 function tablo(){
-  const q=$('#ara').value.toLocaleLowerCase('tr');
-  const l=K.filter(k=>!q||[k.no,k.ad,k.sinif,k.suc,k.ogretmen].join(' ').toLocaleLowerCase('tr').includes(q)).reverse();
-  $('#gov').innerHTML=l.map(k=>`<tr data-id="${k.id}" class="${k.id===sec?'sec':''}" title="${esc(k.aciklama)}"><td>${esc(k.no)}</td><td>${esc(k.ad)}</td><td>${esc(k.sinif)}</td><td>${esc(k.tarih)}</td><td>${esc(k.suc)}</td><td>${esc(k.islem)}</td><td class="y">${'★'.repeat(k.yildiz)}${'☆'.repeat(5-k.yildiz)}</td><td>${esc(k.ogretmen)}</td></tr>`).join('');
+  const q=$('#ara').value.toLocaleLowerCase('tr'),fs=$('#fs').value,fk=$('#fk').value;
+  const l=K.filter(k=>(!fs||k.sinif===fs)&&(!fk||k.suc===fk)&&(!q||[k.no,k.ad,k.sinif,k.suc,k.ogretmen].join(' ').toLocaleLowerCase('tr').includes(q))).reverse();
+  $('#gov').innerHTML=l.map(k=>`<tr data-id="${k.id}" class="${k.id===sec?'sec':''}" title="${esc(k.aciklama)}"><td>${esc(k.no)}</td><td>${av(k)}${esc(k.ad)}</td><td>${esc(k.sinif)}</td><td>${esc(k.tarih)}</td><td>${esc(k.suc)}</td><td>${esc(k.islem)}</td><td class="y">${'★'.repeat(k.yildiz)}${'☆'.repeat(5-k.yildiz)}</td><td>${esc(k.ogretmen)}</td><td>${ek(k)}</td></tr>`).join('');
 }
 const ys=n=>{yil=n;[...$('#yildiz').children].forEach((e,i)=>e.classList.toggle('a',i<n))};
 $('#yildiz').innerHTML='<span>★</span>'.repeat(5);
-[...$('#yildiz').children].forEach((e,i)=>e.onclick=()=>ys(i+1));
-function temiz(){sec=null;F.forEach(f=>$('#'+f).value='');$('#tarih').value=new Date().toLocaleDateString('tr');ys(3);$('#kaydet').textContent='Kaydet';tablo()}
+[...$('#yildiz').children].forEach((e,i)=>e.onclick=()=>{ys(i+1);ses('yildiz',i)});
+function temiz(){sec=null;F.forEach(f=>$('#'+f).value='');$('#tarih').value=new Date().toLocaleDateString('tr');ys(3);$('#kaydet').textContent='Kaydet';fotoGoster();tablo()}
 $('#temiz').onclick=temiz;$('#ara').oninput=tablo;
-$('#gov').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;sec=+tr.dataset.id;const k=K.find(x=>x.id===sec);F.forEach(f=>$('#'+f).value=k[f]||'');ys(k.yildiz);$('#kaydet').textContent='Güncelle';tablo()};
+$('#gov').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;sec=+tr.dataset.id;const k=K.find(x=>x.id===sec);F.forEach(f=>$('#'+f).value=k[f]||'');ys(k.yildiz);$('#kaydet').textContent='Güncelle';fotoGoster();tablo()};
 $('#kaydet').onclick=async()=>{
   const o={yildiz:yil};F.forEach(f=>o[f]=$('#'+f).value.trim());
-  if(!o.ad||!o.suc)return alert('Ad soyad ve suç alanları zorunludur.');
-  try{sec?await api('/'+sec,'PUT',o):await api('','POST',o);temiz();son='';yenile()}catch(e){alert(e.message)}
+  if(!o.ad)return alert('Ad soyad zorunludur. Suç ve disiplin işlemi isteğe bağlıdır.');
+  try{const dz=sec;dz?await api('/'+dz,'PUT',o):await api('','POST',o);ses('kaydet');temiz();son='';yenile();if(dz)goster('defter')}catch(e){alert(e.message)}
 };
 $('#sil').onclick=async()=>{
   if(!sec||!confirm('Seçili kayıt silinsin mi?'))return;
-  try{await api('/'+sec,'DELETE');temiz();son='';yenile()}catch(e){alert(e.message)}
+  try{await api('/'+sec,'DELETE');ses('sil');temiz();son='';yenile();goster('defter')}catch(e){alert(e.message)}
 };
 $('#ayarBtn').onclick=()=>{$('#sunucu').checked=A.sunucu;$('#adres').value=A.adres;$('#sifre').value=A.sifre;$('#ay').showModal()};
 $('#ayK').onclick=async()=>{A={sunucu:$('#sunucu').checked,adres:$('#adres').value.trim(),sifre:$('#sifre').value};await ayar.yaz(A);$('#ay').close();son='';yenile()};
 $('#ayI').onclick=()=>$('#ay').close();
+const fu=o=>`${base()}/api/foto/${encodeURIComponent(o.no)}?s=${encodeURIComponent(A.sifre)}&v=${o.foto}`;
+const bul=k=>OG.find(o=>o.no&&o.no===k.no)||OG.find(o=>o.ad===k.ad);
+const av=k=>{const o=bul(k);return o&&o.foto?`<img class="av" src="${fu(o)}">`:''};
+function fotoGoster(){const o=OG.find(x=>x.ad===$('#ad').value.trim()),i=$('#ft');if(o&&o.foto){i.src=fu(o);i.hidden=false}else i.hidden=true}
+function secenek(){
+  const c=[...new Set([...OG.map(o=>o.sinif),...K.map(k=>k.sinif)].filter(Boolean))].sort(),v=$('#fs').value;
+  $('#fs').innerHTML='<option value="">Tüm sınıflar</option>'+c.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+  $('#ol').innerHTML=OG.map(o=>`<option value="${esc(o.ad)}" label="${esc(o.no)} · ${esc(o.sinif)}">`).join('');
+}
+$('#fk').innerHTML='<option value="">Tüm suçlar</option>'+SUC.map(x=>`<option>${x}</option>`).join('');
+$('#fs').onchange=$('#fk').onchange=tablo;
+$('#ad').oninput=()=>{const o=OG.find(x=>x.ad===$('#ad').value.trim());if(o){$('#no').value=o.no;$('#sinif').value=o.sinif}fotoGoster()};
+document.addEventListener('click',e=>{if(e.target.matches('.kapat'))e.target.closest('dialog').close();if(e.target.matches('.yaz'))window.print()});
+$('#kartBtn').onclick=()=>kart($('#ad').value.trim());
+$('#gov').ondblclick=e=>{const tr=e.target.closest('tr');if(tr)kart(K.find(x=>x.id===+tr.dataset.id).ad)};
+$('#istBtn').onclick=()=>{
+  const say=f=>{const m={};K.forEach(k=>{const a=k[f]||'-';m[a]=(m[a]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)};
+  const blok=(b,l)=>`<h2>${b}</h2>`+l.map(([a,n])=>`<div>${esc(a)} — ${n}</div><div class="bar" style="width:${n/l[0][1]*100}%"></div>`).join('');
+  $('#ist').innerHTML=`<p>Toplam ${K.length} kayıt</p>`+blok('En çok işlenen suçlar',say('suc'))+blok('Sınıflara göre kayıt',say('sinif'))+'<div class="btn"><button class="kapat">Kapat</button></div>';
+  $('#ist').showModal();
+};
+$('#ogBtn').onclick=()=>{$('#ogs').textContent=`${OG.length} öğrenci, ${OG.filter(o=>o.foto).length} fotoğraf kayıtlı.`;$('#ogd').showModal()};
+$('#ogCsv').onclick=()=>$('#fc').click();$('#ogFoto').onclick=()=>$('#ff').click();
+$('#fc').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1254').decode(b)}
+  const s=t.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim()),ay=[';','\t',','].find(c=>s[0]&&s[0].includes(c))||';';
+  const r=s.map(l=>l.split(ay).map(x=>x.trim().replace(/^"|"$/g,'')));
+  if(r[0]&&!/\d/.test(r[0][0]))r.shift();
+  const liste=r.filter(x=>x[0]&&x[1]).map(x=>({no:x[0],ad:x[1],sinif:x[2]||''}));
+  try{await api('','POST',{liste},'ogrenci');$('#ogs').textContent=`${liste.length} öğrenci yüklendi.`;yenile()}catch(er){alert(er.message)}
+  e.target.value='';
+};
+const nz=t=>t.toLocaleLowerCase('tr').replace(/\s+/g,' ').trim();
+const guzel=t=>t===t.toLocaleLowerCase('tr')||t===t.toLocaleUpperCase('tr')?t.split(' ').map(w=>w.charAt(0).toLocaleUpperCase('tr')+w.slice(1).toLocaleLowerCase('tr')).join(' '):t;
+const dosyaAd=f=>{const t=f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').replace(/\s*\(\d+\)$/,'').replace(/\s+/g,' ').trim(),m=t.match(/^(\d+)[\s.-]+(.+)$/);return m?{no:m[1],ad:m[2].trim()}:{no:'',ad:t}};
+$('#ff').onchange=async e=>{
+  const fl=[...e.target.files],sinif=$('#ogSinif').value.trim(),yeni=new Map(),liste=[],plan=[];
+  let mx=Math.max(0,...OG.map(o=>/^F\d+$/.test(o.no)?+o.no.slice(1):0)),ok=0,yok=0;
+  for(const f of fl){
+    const s=f.name.replace(/\.[^.]+$/,'').trim(),p=dosyaAd(f);
+    let o=OG.find(x=>x.no===s)||(p.no&&OG.find(x=>x.no===p.no))||OG.find(x=>nz(x.ad)===nz(p.ad))||yeni.get(nz(p.ad));
+    if(!o){o={no:p.no||'F'+String(++mx).padStart(3,'0'),ad:guzel(p.ad),sinif};yeni.set(nz(p.ad),o);liste.push(o)}
+    plan.push([f,o.no]);
+  }
+  try{
+    if(liste.length)await api('','POST',{liste},'ogrenci');
+    for(const [i,[f,no]] of plan.entries()){
+      $('#ogs').textContent=`Yükleniyor ${i+1}/${plan.length}…`;
+      try{
+        const bm=await createImageBitmap(f),k=Math.min(1,320/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+        c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+        await api('/'+encodeURIComponent(no),'PUT',{data:c.toDataURL('image/jpeg',.8)},'foto');ok++;
+      }catch{yok++}
+    }
+  }catch(er){alert(er.message)}
+  $('#ogs').textContent=`${liste.length} yeni öğrenci eklendi, ${ok} fotoğraf yüklendi${yok?`, ${yok} fotoğraf açılamadı`:''}.`;
+  e.target.value='';yenile();
+};
+$('#csvOut').onclick=()=>{
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const t='\uFEFF'+['No','Ad Soyad','Sınıf','Tarih','Suç','Disiplin İşlemi','Not (5)','Öğretmen','Açıklama','Eklenme'].join(';')+'\n'+K.map(k=>[k.no,k.ad,k.sinif,k.tarih,k.suc,k.islem,k.yildiz,k.ogretmen,k.aciklama,ek(k)].map(q).join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='oxa-kayitlar.csv';a.click();
+};
+const ek=k=>k.eklenme?new Date(k.eklenme).toLocaleString('tr',{dateStyle:'short',timeStyle:'short'}):'-';
+$('#ana').onclick=e=>{
+  const m=e.target.dataset.m;if(!m)return;
+  if(m==='ayar')return $('#ayarBtn').click();
+  if(m==='cik')return window.close();
+  $('#ana').classList.add('gizli');
+  if(m==='yeni'){temiz();goster('yeni');$('#ad').focus()}
+  if(m==='defter')goster('defter');if(m==='sinif'){goster('sinif');sinifCiz()}if(m==='ogr')$('#ogBtn').click();
+  if(m==='ist')$('#istBtn').click();
+};
+$('#anaBtn').onclick=()=>$('#ana').classList.remove('gizli');
+function kart(ad){
+  if(!ad)return alert('Önce bir öğrenci adı yaz veya seç.');
+  const o=OG.find(x=>x.ad===ad),l=K.filter(k=>k.ad===ad||(o&&k.no===o.no)),e=ET.filter(x=>x.ad===ad||(o&&x.no&&x.no===o.no)).sort((a,b)=>b.id-a.id);
+  const ort=l.length?(l.reduce((t,k)=>t+k.yildiz,0)/l.length).toFixed(1):'-',d=$('#kart');d.dataset.ad=ad;
+  d.innerHTML=`<h2>${esc(ad)}</h2><div style="display:flex;gap:16px">${o&&o.foto?`<img class="ft" src="${fu(o)}">`:''}<div>No: ${esc((o&&o.no)||(l[0]&&l[0].no)||'-')}<br>Sınıf: ${esc((o&&o.sinif)||(l[0]&&l[0].sinif)||'-')}<br>Disiplin kaydı: <b>${l.length}</b> · Etkinlik: <b>${e.length}</b><br>Ortalama not: <b class="y">${ort} ★</b></div></div>
+<h2>Disiplin Kayıtları</h2>${l.length?`<table><tr><th>Olay Tarihi</th><th>Suç</th><th>İşlem</th><th>Not</th><th>Eklenme</th></tr>${l.map(k=>`<tr><td>${esc(k.tarih)}</td><td>${esc(k.suc||'-')}</td><td>${esc(k.islem||'-')}</td><td class="y">${'★'.repeat(k.yildiz)}</td><td>${ek(k)}</td></tr>`).join('')}</table>`:'<p>Disiplin kaydı yok.</p>'}
+<h2>Katıldığı Etkinlikler</h2>${e.length?`<table>${e.map(x=>`<tr><td>${esc(x.tarih)}</td><td>${esc(x.etkinlik)}</td><td><button class="etSil" data-id="${x.id}" style="flex:none;padding:2px 8px">✕</button></td></tr>`).join('')}</table>`:'<p>Etkinlik kaydı yok.</p>'}
+<div class="btn"><input id="etAd" placeholder="Etkinlik adı"><input id="etTar" style="width:130px" value="${new Date().toLocaleDateString('tr')}"><button class="etEkle" style="flex:none">Ekle</button></div>
+<div class="btn"><button class="yaz">🖨 Yazdır</button><button class="kapat">Kapat</button></div>`;
+  if(!d.open)d.showModal();
+}
+document.addEventListener('click',async e=>{
+  const t=e.target,ad=$('#kart').dataset.ad;
+  try{
+    if(t.matches('.etEkle')){const n=$('#etAd').value.trim();if(!n)return;const o=OG.find(x=>x.ad===ad);await api('','POST',{no:o?o.no:'',ad,etkinlik:n,tarih:$('#etTar').value.trim()},'etkinlik');await yenile();kart(ad)}
+    if(t.matches('.etSil')&&confirm('Etkinlik silinsin mi?')){await api('/'+t.dataset.id,'DELETE',null,'etkinlik');await yenile();kart(ad)}
+  }catch(er){alert(er.message)}
+});
+const goster=v=>{$('main').className='v-'+v};
+let AC;
+const ses=(t,n=0)=>{
+  if(localStorage.getItem('ses')==='0')return;
+  try{
+    AC=AC||new AudioContext();
+    const T={tik:[[880,'sine',.05,.03]],tikla:[[200,'triangle',.12,.12,90]],kaydet:[[523,'sine',.15,.12],[784,'sine',.25,.12,0,.12]],sil:[[330,'sawtooth',.25,.06,110]],yildiz:[[400+n*110,'sine',.18,.12]],giris:[[110,'sine',1.8,.07],[165,'sine',1.8,.05],[220,'sine',1.8,.05],[330,'sine',1.8,.03]]}[t];
+    T.forEach(([f,tip,sure,vol,son,gec=0])=>{
+      const o=AC.createOscillator(),g=AC.createGain(),b=AC.currentTime+gec;
+      o.type=tip;o.frequency.setValueAtTime(f,b);if(son)o.frequency.exponentialRampToValueAtTime(son,b+sure);
+      g.gain.setValueAtTime(0,b);g.gain.linearRampToValueAtTime(vol,b+.02);g.gain.exponentialRampToValueAtTime(.0001,b+sure);
+      o.connect(g).connect(AC.destination);o.start(b);o.stop(b+sure+.05);
+    });
+  }catch{}
+};
+document.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b&&!b.contains(e.relatedTarget))ses('tik')});
+document.addEventListener('click',e=>{if(e.target.closest('button'))ses('tikla')});
+$('#sesBtn').textContent=localStorage.getItem('ses')==='0'?'🔇':'🔊';
+$('#sesBtn').onclick=()=>{const k=localStorage.getItem('ses')==='0';localStorage.setItem('ses',k?'1':'0');$('#sesBtn').textContent=k?'🔊':'🔇'};
+$('#vDefter').onclick=()=>goster('defter');
+$('#vYeni').onclick=()=>{temiz();goster('yeni')};
+$('#duzBtn').onclick=()=>{if(sec===null)return alert('Önce tablodan bir kayıt seç.');goster('yeni')};
+setTimeout(()=>ses('giris'),400);
+let sS=null,sB=null;
+const ayir=t=>{const m=String(t||'').trim().match(/^(\d+)\s*[-\/. ]?\s*([^\d\s]+)?$/);return m?{s:m[1],b:(m[2]||'-').toLocaleUpperCase('tr')}:{s:String(t||'').trim()||'Sınıfsız',b:'-'}};
+function sinifCiz(an=[]){
+  const gr={};OG.forEach(o=>{const p=ayir(o.sinif);gr[p.s]=gr[p.s]||{};(gr[p.s][p.b]=gr[p.s][p.b]||[]).push(o)});
+  const sr=(a,b)=>a.localeCompare(b,'tr',{numeric:true}),say=x=>Object.values(x).reduce((t,l)=>t+l.length,0);
+  const kol=(id,baslik,html)=>{const e=$(id);e.hidden=!html;e.className='kl'+(an.includes(id)?' an':'');e.innerHTML=html?`<h3>${baslik}</h3>${html}`:''};
+  kol('#k1','Sınıf',Object.keys(gr).sort(sr).map(s=>`<div class="it${s===sS?' sec':''}" data-s="${esc(s)}">${/^\d+$/.test(s)?esc(s)+'. Sınıf':esc(s)}<small>${say(gr[s])}</small></div>`).join('')||'<p class="ip">Önce Öğrenciler bölümünden liste ya da fotoğraf yükle.</p>');
+  const sb=gr[sS];
+  kol('#k2','Şube',sb?Object.keys(sb).sort(sr).map(b=>`<div class="it${b===sB?' sec':''}" data-b="${esc(b)}">${b==='-'?'Şubesiz':esc(b)+' Şubesi'}<small>${sb[b].length}</small></div>`).join(''):'');
+  const l=sb&&sb[sB];
+  kol('#k3','Öğrenciler ('+(l?l.length:0)+')',l?l.slice().sort((a,b)=>a.ad.localeCompare(b.ad,'tr')).map(o=>`<div class="it" data-ad="${esc(o.ad)}">${av({no:o.no,ad:o.ad})}<span>${esc(o.ad)}<br><small style="opacity:.7">No: ${esc(o.no)}</small></span><small>${K.filter(k=>k.no===o.no||k.ad===o.ad).length}</small></div>`).join(''):'');
+}
+$('#kol').onclick=e=>{
+  const it=e.target.closest('.it');if(!it)return;ses('tikla');
+  if(it.dataset.s!==undefined){sS=it.dataset.s;sB=null;sinifCiz(['#k2'])}
+  else if(it.dataset.b!==undefined){sB=it.dataset.b;sinifCiz(['#k3'])}
+  else if(it.dataset.ad)kart(it.dataset.ad);
+};
+$('#vSinif').onclick=()=>{goster('sinif');sinifCiz()};
 (async()=>{A=await ayar.oku();temiz();if(!A.sifre)$('#ayarBtn').click();else yenile();setInterval(yenile,4000)})();
 </script></body></html>
