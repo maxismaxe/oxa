@@ -101,6 +101,7 @@ footer{text-align:center;padding:6px;font-size:12px;letter-spacing:3px;color:#a5
 <div class="btn"><button id="ogCsv">📗 Excel Listesi Yükle</button><button id="ogFoto">🖼 Fotoğraflardan Ekle</button></div>
 <input type="file" id="fc" accept=".xlsx,.xls,.csv,.txt" hidden><input type="file" id="ff" accept="image/*" multiple hidden>
 <p id="ogs"></p><div class="btn"><button id="csvOut">⬇ Kayıtları Excel'e Aktar</button><button class="kapat">Kapat</button></div></dialog>
+<dialog id="msg"><p id="msgT" style="white-space:pre-line;margin-top:0"></p><div class="btn"><button id="msgE">Tamam</button><button id="msgH">İptal</button></div></dialog>
 <datalist id="ol"></datalist><datalist id="sl"></datalist><datalist id="il"></datalist>
 <script src="node_modules/xlsx/dist/xlsx.full.min.js"></script>
 <script>
@@ -137,12 +138,12 @@ $('#temiz').onclick=temiz;$('#ara').oninput=tablo;
 $('#gov').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;sec=+tr.dataset.id;const k=K.find(x=>x.id===sec);F.forEach(f=>$('#'+f).value=k[f]||'');ys(k.yildiz);$('#kaydet').textContent='Güncelle';fotoGoster();tablo()};
 $('#kaydet').onclick=async()=>{
   const o={yildiz:yil};F.forEach(f=>o[f]=$('#'+f).value.trim());
-  if(!o.ad)return alert('Ad soyad zorunludur. Suç ve disiplin işlemi isteğe bağlıdır.');
-  try{const dz=sec;dz?await api('/'+dz,'PUT',o):await api('','POST',o);ses('kaydet');temiz();son='';yenile();if(dz)goster('defter')}catch(e){alert(e.message)}
+  if(!o.ad)return bildir('Ad soyad zorunludur. Suç ve disiplin işlemi isteğe bağlıdır.');
+  try{const dz=sec;dz?await api('/'+dz,'PUT',o):await api('','POST',o);ses('kaydet');temiz();son='';yenile();if(dz)goster('defter')}catch(e){bildir(e.message)}
 };
 $('#sil').onclick=async()=>{
-  if(!sec||!confirm('Seçili kayıt silinsin mi?'))return;
-  try{await api('/'+sec,'DELETE');ses('sil');temiz();son='';yenile();goster('defter')}catch(e){alert(e.message)}
+  if(!sec||!await onay('Seçili kayıt silinsin mi?'))return;
+  try{await api('/'+sec,'DELETE');ses('sil');temiz();son='';yenile();goster('defter')}catch(e){bildir(e.message)}
 };
 $('#ayarBtn').onclick=()=>{$('#sunucu').checked=A.sunucu;$('#adres').value=A.adres;$('#sifre').value=A.sifre;$('#ay').showModal()};
 $('#ayK').onclick=async()=>{A={sunucu:$('#sunucu').checked,adres:$('#adres').value.trim(),sifre:$('#sifre').value};await ayar.yaz(A);$('#ay').close();son='';yenile()};
@@ -213,7 +214,7 @@ $('#fc').onchange=async e=>{
     }
     if(!liste.length)throw new Error('Dosyada öğrenci bulunamadı. Sütun başlıkları: No, Ad Soyad, Sınıf.');
     await api('','POST',{liste},'ogrenci');$('#ogs').textContent=`${liste.length} öğrenci yüklendi.`;yenile();
-  }catch(er){alert(er.message)}
+  }catch(er){bildir(er.message)}
   e.target.value='';
 };
 const nz=t=>t.toLocaleLowerCase('tr').replace(/\s+/g,' ').trim();
@@ -238,7 +239,7 @@ $('#ff').onchange=async e=>{
         await api('/'+encodeURIComponent(no),'PUT',{data:c.toDataURL('image/jpeg',.8)},'foto');ok++;
       }catch{yok++}
     }
-  }catch(er){alert(er.message)}
+  }catch(er){bildir(er.message)}
   $('#ogs').textContent=`${liste.length} yeni öğrenci eklendi, ${ok} fotoğraf yüklendi${yok?`, ${yok} fotoğraf açılamadı`:''}.`;
   e.target.value='';yenile();
 };
@@ -267,11 +268,11 @@ $('#ana').onclick=e=>{
 };
 $('#anaBtn').onclick=()=>$('#ana').classList.remove('gizli');
 function kart(ad){
-  if(!ad)return alert('Önce bir öğrenci adı yaz veya seç.');
+  if(!ad)return bildir('Önce bir öğrenci adı yaz veya seç.');
   const o=OG.find(x=>x.ad===ad),l=K.filter(k=>k.ad===ad||(o&&k.no===o.no)),e=ET.filter(x=>x.ad===ad||(o&&x.no&&x.no===o.no)).sort((a,b)=>b.id-a.id);
   const ort=l.length?(l.reduce((t,k)=>t+k.yildiz,0)/l.length).toFixed(1):'-',d=$('#kart');d.dataset.ad=ad;
   d.innerHTML=`<h2>${esc(ad)}</h2><div style="display:flex;gap:16px">${o&&o.foto?`<img class="ft" src="${fu(o)}">`:''}<div>No: ${esc((o&&o.no)||(l[0]&&l[0].no)||'-')}<br>Sınıf: ${esc((o&&o.sinif)||(l[0]&&l[0].sinif)||'-')}<br>Disiplin kaydı: <b>${l.length}</b> · Etkinlik: <b>${e.length}</b><br>Ortalama not: <b class="y">${ort} ★</b></div></div>
-<h2>Disiplin Kayıtları</h2>${l.length?`<table><tr><th>Olay Tarihi</th><th>Suç</th><th>İşlem</th><th>Not</th><th>Eklenme</th></tr>${l.map(k=>`<tr><td>${esc(k.tarih)}</td><td>${esc(k.suc||'-')}</td><td>${esc(k.islem||'-')}</td><td class="y">${'★'.repeat(k.yildiz)}</td><td>${ek(k)}</td></tr>`).join('')}</table>`:'<p>Disiplin kaydı yok.</p>'}
+${o?`<div class="btn"><input id="ogSn" value="${esc(o.sinif)}" placeholder="Sınıf (örn. 9-A)"><button class="snKaydet" style="flex:none">Sınıfı Kaydet</button></div>`:''}<h2>Disiplin Kayıtları</h2>${l.length?`<table><tr><th>Olay Tarihi</th><th>Suç</th><th>İşlem</th><th>Not</th><th>Eklenme</th></tr>${l.map(k=>`<tr><td>${esc(k.tarih)}</td><td>${esc(k.suc||'-')}</td><td>${esc(k.islem||'-')}</td><td class="y">${'★'.repeat(k.yildiz)}</td><td>${ek(k)}</td></tr>`).join('')}</table>`:'<p>Disiplin kaydı yok.</p>'}
 <h2>Katıldığı Etkinlikler</h2>${e.length?`<table>${e.map(x=>`<tr><td>${esc(x.tarih)}</td><td>${esc(x.etkinlik)}</td><td><button class="etSil" data-id="${x.id}" style="flex:none;padding:2px 8px">✕</button></td></tr>`).join('')}</table>`:'<p>Etkinlik kaydı yok.</p>'}
 <div class="btn"><input id="etAd" placeholder="Etkinlik adı"><input id="etTar" style="width:130px" value="${new Date().toLocaleDateString('tr')}"><button class="etEkle" style="flex:none">Ekle</button></div>
 <div class="btn"><button class="yaz">🖨 Yazdır</button>${o?'<button class="ogSil">🗑 Öğrenciyi Sil</button>':''}<button class="kapat">Kapat</button></div>`;
@@ -281,9 +282,10 @@ document.addEventListener('click',async e=>{
   const t=e.target,ad=$('#kart').dataset.ad;
   try{
     if(t.matches('.etEkle')){const n=$('#etAd').value.trim();if(!n)return;const o=OG.find(x=>x.ad===ad);await api('','POST',{no:o?o.no:'',ad,etkinlik:n,tarih:$('#etTar').value.trim()},'etkinlik');await yenile();kart(ad)}
-    if(t.matches('.etSil')&&confirm('Etkinlik silinsin mi?')){await api('/'+t.dataset.id,'DELETE',null,'etkinlik');await yenile();kart(ad)}
+    if(t.matches('.etSil')&&await onay('Etkinlik silinsin mi?')){await api('/'+t.dataset.id,'DELETE',null,'etkinlik');await yenile();kart(ad)}
+    if(t.matches('.snKaydet')){const o=OG.find(x=>x.ad===ad);if(o){await api('','POST',{liste:[{no:o.no,ad:o.ad,sinif:$('#ogSn').value.trim()}]},'ogrenci');son='';await yenile();kart(ad)}}
     if(t.matches('.ogSil')){const o=OG.find(x=>x.ad===ad);if(o&&await ogrSil([o],`${ad} öğrenci listesinden silinsin mi?`))$('#kart').close()}
-  }catch(er){alert(er.message)}
+  }catch(er){bildir(er.message)}
 });
 const goster=v=>{$('main').className='v-'+v};
 let AC;
@@ -306,7 +308,7 @@ $('#sesBtn').textContent=localStorage.getItem('ses')==='0'?'🔇':'🔊';
 $('#sesBtn').onclick=()=>{const k=localStorage.getItem('ses')==='0';localStorage.setItem('ses',k?'1':'0');$('#sesBtn').textContent=k?'🔊':'🔇'};
 $('#vDefter').onclick=()=>goster('defter');
 $('#vYeni').onclick=()=>{temiz();goster('yeni')};
-$('#duzBtn').onclick=()=>{if(sec===null)return alert('Önce tablodan bir kayıt seç.');goster('yeni')};
+$('#duzBtn').onclick=()=>{if(sec===null)return bildir('Önce tablodan bir kayıt seç.');goster('yeni')};
 setTimeout(()=>ses('giris'),400);
 let sS=null,sB=null;
 const ayir=t=>{const m=String(t||'').trim().match(/^(\d+)\s*[-\/. ]?\s*([^\d\s]+)?$/);return m?{s:m[1],b:(m[2]||'-').toLocaleUpperCase('tr')}:{s:String(t||'').trim()||'Sınıfsız',b:'-'}};
@@ -314,22 +316,22 @@ function sinifCiz(an=[]){
   const gr={};OG.forEach(o=>{const p=ayir(o.sinif);gr[p.s]=gr[p.s]||{};(gr[p.s][p.b]=gr[p.s][p.b]||[]).push(o)});
   const sr=(a,b)=>a.localeCompare(b,'tr',{numeric:true}),say=x=>Object.values(x).reduce((t,l)=>t+l.length,0);
   const kol=(id,baslik,html)=>{const e=$(id);e.hidden=!html;e.className='kl'+(an.includes(id)?' an':'');e.innerHTML=html?`<h3>${baslik}</h3>${html}`:''};
-  kol('#k1','Sınıf',Object.keys(gr).sort(sr).map(s=>`<div class="it${s===sS?' sec':''}" data-s="${esc(s)}">${/^\d+$/.test(s)?esc(s)+'. Sınıf':esc(s)}<small>${say(gr[s])}</small></div>`).join('')||'<p class="ip">Önce Öğrenciler bölümünden liste ya da fotoğraf yükle.</p>');
-  const sb=gr[sS];
+  kol('#k1','Sınıf',(OG.length?`<div class="it${sS==='*'?' sec':''}" data-s="*">Tüm Öğrenciler<small>${OG.length}</small></div>`:'')+Object.keys(gr).sort(sr).map(s=>`<div class="it${s===sS?' sec':''}" data-s="${esc(s)}">${/^\d+$/.test(s)?esc(s)+'. Sınıf':esc(s)}<small>${say(gr[s])}</small></div>`).join('')||'<p class="ip">Önce Öğrenciler bölümünden liste ya da fotoğraf yükle.</p>');
+  const sb=gr[sS];if(sb&&sB===null&&Object.keys(sb).length===1)sB=Object.keys(sb)[0];
   kol('#k2','Şube',sb?Object.keys(sb).sort(sr).map(b=>`<div class="it${b===sB?' sec':''}" data-b="${esc(b)}">${b==='-'?'Şubesiz':esc(b)+' Şubesi'}<small>${sb[b].length}</small></div>`).join(''):'');
-  const l=sb&&sb[sB];
-  kol('#k3','Öğrenciler ('+(l?l.length:0)+')',l?'<button class="sbSil" style="width:100%;margin:0 0 8px">🗑 Bu şubedeki öğrencileri sil</button>'+l.slice().sort((a,b)=>a.ad.localeCompare(b.ad,'tr')).map(o=>`<div class="it" data-ad="${esc(o.ad)}">${av({no:o.no,ad:o.ad})}<span>${esc(o.ad)}<br><small style="opacity:.7">No: ${esc(o.no)}</small></span><small>${K.filter(k=>k.no===o.no||k.ad===o.ad).length}</small></div>`).join(''):'');
+  const l=sS==='*'?OG.slice():sb&&sb[sB];
+  kol('#k3','Öğrenciler ('+(l?l.length:0)+')',l?(sS==='*'?'':'<button class="sbSil" style="width:100%;margin:0 0 8px">🗑 Bu şubedeki öğrencileri sil</button>')+l.slice().sort((a,b)=>a.ad.localeCompare(b.ad,'tr')).map(o=>`<div class="it" data-ad="${esc(o.ad)}">${av({no:o.no,ad:o.ad})}<span>${esc(o.ad)}<br><small style="opacity:.7">No: ${esc(o.no)}${o.sinif?' · '+esc(o.sinif):''}</small></span><small>${K.filter(k=>k.no===o.no||k.ad===o.ad).length}</small></div>`).join(''):'');
 }
 $('#kol').onclick=e=>{
   const it=e.target.closest('.it');if(!it)return;ses('tikla');
-  if(it.dataset.s!==undefined){sS=it.dataset.s;sB=null;sinifCiz(['#k2'])}
+  if(it.dataset.s!==undefined){sS=it.dataset.s;sB=sS==='*'?'*':null;sinifCiz(['#k2','#k3'])}
   else if(it.dataset.b!==undefined){sB=it.dataset.b;sinifCiz(['#k3'])}
   else if(it.dataset.ad)kart(it.dataset.ad);
 };
 $('#vSinif').onclick=()=>{goster('sinif');sinifCiz()};
 async function ogrSil(liste,mesaj){
-  if(!confirm(mesaj))return false;
-  const kayit=confirm('Bu öğrencilerin disiplin kayıtları ve etkinlikleri de silinsin mi?\nTamam: hepsini sil\nİptal: sadece öğrenci listesinden çıkar');
+  if(!await onay(mesaj))return false;
+  const kayit=await onay('Bu öğrencilerin disiplin kayıtları ve etkinlikleri de silinsin mi?','Hepsini sil','Sadece öğrenciyi çıkar');
   try{
     for(const o of liste){
       await api('/'+encodeURIComponent(o.no),'DELETE',null,'ogrenci');
@@ -339,7 +341,7 @@ async function ogrSil(liste,mesaj){
       }
     }
     ses('sil');son='';await yenile();return true;
-  }catch(er){alert(er.message);return false}
+  }catch(er){bildir(er.message);return false}
 }
 $('#kol').addEventListener('click',async e=>{
   if(!e.target.matches('.sbSil'))return;
@@ -347,5 +349,13 @@ $('#kol').addEventListener('click',async e=>{
   if(l.length&&await ogrSil(l,`${l.length} öğrenci silinecek. Emin misin?`)){sB=null;sinifCiz()}
 });
 ayar.surum().then(v=>document.querySelectorAll('.sr').forEach(e=>e.textContent=v));
+const sor=(m,tek,e='Tamam',h='İptal')=>new Promise(res=>{
+  const d=$('#msg');if(d.open)d.close();
+  $('#msgT').textContent=m;$('#msgE').textContent=e;$('#msgH').textContent=h;$('#msgH').hidden=tek;
+  const bit=v=>{d.close();res(v)};
+  $('#msgE').onclick=()=>bit(true);$('#msgH').onclick=()=>bit(false);d.oncancel=()=>res(false);
+  d.showModal();$('#msgE').focus();
+});
+const bildir=m=>sor(m,true),onay=(m,e,h)=>sor(m,false,e,h);
 (async()=>{A=await ayar.oku();temiz();if(!A.sifre)$('#ayarBtn').click();else yenile();setInterval(yenile,4000)})();
 </script></body></html>
