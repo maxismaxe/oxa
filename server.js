@@ -31,6 +31,12 @@ exports.baslat = (port, sifre, dosya) => {
         let d = {}; try { d = b ? JSON.parse(b) : {}; } catch {}
         const yok = () => { r.writeHead(404); r.end('{}'); };
         if (kol === 'ogrenci') {
+          if (q.method === 'DELETE') {
+            const i = og.findIndex(x => x.no === id);
+            if (i < 0) return yok();
+            og.splice(i, 1); try { fs.unlinkSync(path.join(fdir, ad(id) + '.jpg')); } catch {}
+            yaz(dosya + '.og', og); return r.end('{"ok":true}');
+          }
           if (q.method === 'POST') {
             (Array.isArray(d.liste) ? d.liste : []).slice(0, 5000).forEach(x => {
               const no = String(x.no || '').slice(0, 40), a = String(x.ad || '').slice(0, 120), sinif = String(x.sinif || '').slice(0, 20);

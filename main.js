@@ -9,6 +9,7 @@ function sunucu(a) {
 app.whenReady().then(() => {
   sunucu(oku());
   ipcMain.handle('ayar-oku', oku);
+  ipcMain.handle('surum', () => app.getVersion());
   ipcMain.handle('ayar-yaz', (e, a) => { fs.writeFileSync(AY(), JSON.stringify(a)); sunucu(a); });
   const w = new BrowserWindow({ width: 1280, height: 760, minWidth: 1000, minHeight: 600, backgroundColor: '#120a1c', autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js') } });
