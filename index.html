@@ -122,7 +122,7 @@ async function api(yol='',yontem='GET',govde,kol='kayit'){
 }
 function durum(ok,m){const d=$('#durum');d.textContent=(ok?'● Bağlı — ':'○ ')+m;d.className=ok?'ok':'kotu'}
 async function yenile(){
-  try{const [d,o,et]=await Promise.all([api(),api('','GET',null,'ogrenci'),api('','GET',null,'etkinlik')]),s=JSON.stringify([d,o,et]);K=d;OG=o;ET=et;secenek();durum(true,`${K.length} kayıt · ${new Date().toLocaleTimeString('tr')}`);if(s!==son){son=s;tablo();sinifCiz()}}
+  try{const [d,o,et]=await Promise.all([api(),api('','GET',null,'ogrenci'),api('','GET',null,'etkinlik')]),s=JSON.stringify([d,o,et]);K=d;OG=o;ET=et;secenek();ogSenk();durum(true,`${K.length} kayıt · ${new Date().toLocaleTimeString('tr')}`);if(s!==son){son=s;tablo();sinifCiz()}}
   catch(e){durum(false,e.message==='Failed to fetch'?'Sunucuya ulaşılamıyor':e.message)}
 }
 function tablo(){
@@ -357,5 +357,19 @@ const sor=(m,tek,e='Tamam',h='İptal')=>new Promise(res=>{
   d.showModal();$('#msgE').focus();
 });
 const bildir=m=>sor(m,true),onay=(m,e,h)=>sor(m,false,e,h);
+let senkMesgul=false;
+async function ogSenk(){
+  if(senkMesgul)return;senkMesgul=true;
+  try{
+    const bil=new Set(OG.map(o=>nz(o.ad))),yeni=[];
+    let mx=Math.max(0,...OG.map(o=>/^F\d+$/.test(o.no)?+o.no.slice(1):0));
+    for(const k of K){
+      const a=nz(k.ad||'');if(!a||bil.has(a))continue;bil.add(a);
+      yeni.push({no:k.no&&!OG.some(o=>o.no===k.no)?k.no:'F'+String(++mx).padStart(3,'0'),ad:k.ad,sinif:k.sinif||'',oto:true});
+    }
+    if(yeni.length)await api('','POST',{liste:yeni},'ogrenci');
+  }catch{}
+  senkMesgul=false;
+}
 (async()=>{A=await ayar.oku();temiz();if(!A.sifre)$('#ayarBtn').click();else yenile();setInterval(yenile,4000)})();
 </script></body></html>

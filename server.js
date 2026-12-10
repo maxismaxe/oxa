@@ -41,6 +41,7 @@ exports.baslat = (port, sifre, dosya) => {
             (Array.isArray(d.liste) ? d.liste : []).slice(0, 5000).forEach(x => {
               const no = String(x.no || '').slice(0, 40), a = String(x.ad || '').slice(0, 120), sinif = String(x.sinif || '').slice(0, 20);
               if (!no || !a) return;
+              if (x.oto && og.some(y => y.ad.toLocaleLowerCase('tr') === a.toLocaleLowerCase('tr'))) return;
               const o = og.find(y => y.no === no);
               if (o) { o.ad = a; o.sinif = sinif; } else og.push({ no, ad: a, sinif, foto: 0 });
             });
