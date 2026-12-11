@@ -171,31 +171,39 @@ $('#istBtn').onclick=()=>{
 };
 $('#ogBtn').onclick=()=>{$('#ogs').textContent=`${OG.length} öğrenci, ${OG.filter(o=>o.foto).length} fotoğraf kayıtlı.`;$('#ogd').showModal()};
 $('#ogCsv').onclick=()=>$('#fc').click();$('#ogFoto').onclick=()=>$('#ff').click();
+const sinifBul=t=>{
+  t=nz(String(t));
+  const m=t.match(/(\d{1,2})\s*\.?\s*sınıf\s*[\/-]?\s*([a-zçğıöşü])\s*şube/)||t.match(/sınıf\W{0,3}(\d{1,2})\W+şube\W{0,3}([a-zçğıöşü])\b/)||t.match(/\b(\d{1,2})\s*[-\/]\s*([a-zçğıöşü])\b/);
+  return m?m[1]+'-'+m[2].toLocaleUpperCase('tr'):'';
+};
 async function excelOku(f){
   const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),varsayilan=$('#ogSinif').value.trim(),liste=[],gor=new Set();
   let mx=Math.max(0,...OG.map(o=>/^F\d+$/.test(o.no)?+o.no.slice(1):0));
-  const bul=(h,re)=>h.findIndex(x=>re.test(nz(String(x))));
+  const bul=(h,re)=>h.findIndex(x=>re.test(nz(String(x)))),baslikRe=/^(ad[ıi]?\s*soyad[ıi]?|adı|isim|öğrenci( adı)?( soyadı)?)$/;
   for(const sn of wb.SheetNames){
     const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:false,defval:''}),sinifAd=/^\d+\s*[-\/. ]?\s*[^\d\s]*$/.test(sn.trim())?sn.trim():'';
-    let hi=-1,c={};
+    let hi=-1,c={},ust='';
     for(let i=0;i<Math.min(rows.length,15)&&hi<0;i++){
       const h=rows[i];
       c={ads:bul(h,/ad[ıi]?\s*soyad|^isim$|^öğrenci( adı)?$/),a:bul(h,/^ad[ıi]?$/),so:bul(h,/^soyad/),no:bul(h,/^(öğrenci |okul )?(no|numara)\b/),si:bul(h,/^sınıf/),su:bul(h,/^[şs]ube/)};
       if(c.ads>=0||(c.a>=0&&c.so>=0))hi=i;
     }
     if(hi<0){c={no:0,ads:1,si:2,a:-1,so:-1,su:-1};hi=rows.length&&!/\d/.test(rows[0][0])?0:-1}
-    for(const r of rows.slice(hi+1)){
+    rows.forEach((r,i)=>{
+      const dolu=r.filter(x=>String(x).trim()).length;
+      if((i<=hi||c.si<0)&&dolu<=3){const t=sinifBul(r.join(' '));if(t){ust=t;return}}
+      if(i<=hi)return;
       const ad=String(c.ads>=0?r[c.ads]:`${r[c.a]||''} ${r[c.so]||''}`).replace(/\s+/g,' ').trim();
-      if(!ad||!/\D/.test(ad))continue;
+      if(!ad||!/\D/.test(ad)||baslikRe.test(nz(ad)))return;
       let no=c.no>=0?String(r[c.no]).trim():'',k=c.si>=0?String(r[c.si]).replace(/\s*\.?\s*sınıf\w*/i,'').trim():'';
       const b=c.su>=0?String(r[c.su]).trim():'';
       if(b&&k&&!/[^\d\s]/.test(k))k+='-'+b;else if(b&&!k)k=b;
-      k=k||sinifAd||varsayilan;
+      k=k||ust||sinifAd||varsayilan;
       const mev=OG.find(o=>no&&o.no===no)||OG.find(o=>nz(o.ad)===nz(ad));
       if(!no)no=mev?mev.no:'F'+String(++mx).padStart(3,'0');
-      if(gor.has(no))continue;gor.add(no);
+      if(gor.has(no))return;gor.add(no);
       liste.push({no,ad,sinif:k});
-    }
+    });
   }
   return liste;
 }
@@ -213,7 +221,7 @@ $('#fc').onchange=async e=>{
       liste=r.filter(x=>x[0]&&x[1]).map(x=>({no:x[0],ad:x[1],sinif:x[2]||''}));
     }
     if(!liste.length)throw new Error('Dosyada öğrenci bulunamadı. Sütun başlıkları: No, Ad Soyad, Sınıf.');
-    await api('','POST',{liste},'ogrenci');$('#ogs').textContent=`${liste.length} öğrenci yüklendi.`;yenile();
+    await api('','POST',{liste},'ogrenci');$('#ogs').textContent=`${liste.length} öğrenci yüklendi${liste.some(x=>!x.sinif)?`, ${liste.filter(x=>!x.sinif).length} öğrencinin sınıfı bulunamadı`:''}.`;yenile();
   }catch(er){bildir(er.message)}
   e.target.value='';
 };
